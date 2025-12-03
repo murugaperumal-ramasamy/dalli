@@ -109,10 +109,11 @@ module Dalli
           sock = new(host, port, connect_timeout: options[:socket_timeout])
           yield(sock)
         else
-          Timeout.timeout(options[:socket_timeout]) do
-            sock = new(host, port)
-            yield(sock)
-          end
+          raise ::Timeout::Error
+          # Timeout.timeout(options[:socket_timeout]) do
+          #   sock = new(host, port)
+          #   yield(sock)
+          # end
         end
       end
 
